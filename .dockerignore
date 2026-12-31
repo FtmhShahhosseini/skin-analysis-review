@@ -14,5 +14,4 @@ skin_dataset
 checkpoints
 models/checkpoints
 docs
-exported_model
 *.ipynb
