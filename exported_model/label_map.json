@@ -1,0 +1,39 @@
+{
+  "class_indices": {
+    "0": "Normal",
+    "1": "Wrinkles",
+    "2": "Acne",
+    "3": "Blackheads",
+    "4": "Dark Spots",
+    "5": "Dry Skin",
+    "6": "Oily Skin",
+    "7": "Pores"
+  },
+  "class_names": [
+    "Normal",
+    "Wrinkles",
+    "Acne",
+    "Blackheads",
+    "Dark Spots",
+    "Dry Skin",
+    "Oily Skin",
+    "Pores"
+  ],
+  "img_size": [
+    128,
+    128
+  ],
+  "num_classes": 8,
+  "best_model": "EfficientNet",
+  "advice": {
+    "Normal": "Your skin appears healthy. Maintain a consistent SPF and moisturizing routine.",
+    "Wrinkles": "Signs of wrinkles detected. Consider retinol-based creams and SPF protection.",
+    "Acne": "Acne detected. Use salicylic acid or benzoyl peroxide cleanser; avoid heavy oils.",
+    "Blackheads": "Blackheads detected. Regular exfoliation and clay masks can help unclog pores.",
+    "Dark Spots": "Hyperpigmentation detected. Vitamin C serums and daily SPF are beneficial.",
+    "Dry Skin": "Dry skin detected. Use a rich fragrance-free moisturizer and gentle cleanser.",
+    "Oily Skin": "Oily skin detected. Use oil-free non-comedogenic products and a gentle toner.",
+    "Pores": "Enlarged pores detected. Niacinamide serums and regular exfoliation can help."
+  },
+  "test_accuracy": 0.851963746223565
+}

@@ -1,24 +1,53 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+venv-*/
+env/
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Environment files
+.env
+.env.*
+!.env.example
+
+front/.env*
+!front/.env.example
+
+backend/.env*
+!backend/.env.example
+
+# Frontend
+front/node_modules/
+front/dist/
+node_modules/
+dist/
+
+# IDE and OS
+.vscode/
+.idea/
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Training artifacts
+checkpoints/
+skin_dataset/
+*.zip
+*.7z
+*.rar
+
+# Training visualizations
+class_distribution.png
+confusion_*.png
+history_*.png
+sample_images.png
+
+# Model checkpoints
+models/checkpoints/
