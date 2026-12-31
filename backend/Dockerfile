@@ -16,8 +16,7 @@ RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r backend/requirements.txt
 
 COPY backend backend
-COPY models/exported models/exported
-COPY exported_model exported_model
+COPY exported_model /app/exported_model
 
 EXPOSE 8000
 
