@@ -1,11 +1,9 @@
-
-import json
+﻿import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-import tensorflow as tf
 
 from ..core.config import Settings, settings
 
@@ -26,14 +24,13 @@ class ModelService:
     @property
     def model(self) -> Any:
         if self._model is None:
+            import tensorflow as tf
+
             model_path: Path = self.settings.model_path
 
             if not model_path.exists():
-                raise RuntimeError(
-                    f"Model file not found: {model_path}"
-                )
+                raise RuntimeError(f"Model file not found: {model_path}")
 
-            # SavedModel directory (EfficientNetB0)
             if model_path.is_dir():
                 self._model = tf.saved_model.load(str(model_path))
 
@@ -44,8 +41,6 @@ class ModelService:
 
                 self._signature = self._model.signatures["serving_default"]
                 self._model_type = "saved_model"
-
-            # Keras model file (.keras)
             else:
                 self._model = tf.keras.models.load_model(
                     str(model_path),
@@ -59,6 +54,8 @@ class ModelService:
         model = self.model
 
         if self._model_type == "saved_model":
+            import tensorflow as tf
+
             input_name = next(
                 iter(self._signature.structured_input_signature[1])
             )
@@ -73,7 +70,6 @@ class ModelService:
             )
 
             probabilities = next(iter(output.values())).numpy()
-
         else:
             probabilities = model.predict(image_batch, verbose=0)
 

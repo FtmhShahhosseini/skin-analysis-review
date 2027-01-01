@@ -1800,9 +1800,6 @@ button, input, select { font-family: inherit; }
 footer {
   padding: 55px 20px 42px;
   border-top: 1px solid rgba(224, 210, 234, .65);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(237, 120, 207, .45), transparent 65%),
-    #FBF9FF;
 }
 .footer-brand { color: #17172E; }
 footer p { color: #666681; }

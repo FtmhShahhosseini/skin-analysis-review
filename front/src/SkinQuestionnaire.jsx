@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useRef, useState } from "react";
 import nelyImage from "./assets/nely.png";
 import femaleAvatar from "./assets/nely-gender-female.png";
@@ -396,6 +396,7 @@ export default function SkinQuestionnaire({
   // مرحله فعلی
 
   const [step, setStep] = useState(0);
+  const [analysisMode, setAnalysisMode] = useState(null);
 
   // اطلاعات کاربر
 
@@ -569,7 +570,13 @@ export default function SkinQuestionnaire({
       ? [{ id: "wellbeing", kind: "wellbeing" }]
       : []),
 
-    ...QUESTIONS.map((question) => ({
+    ...(analysisMode === "scan"
+      ? QUESTIONS.filter(
+          (question) =>
+            ["skinType", "concerns", "sensitivity", "sunExposure", "routine"].includes(question.id)
+        )
+      : QUESTIONS
+    ).map((question) => ({
       id: question.id,
       kind: "question",
       question,
@@ -654,12 +661,22 @@ export default function SkinQuestionnaire({
     if (!canContinue()) return;
 
     if (current.kind === "complete") {
-      onComplete?.({
+      const answers = {
         ...formData,
-        analysisMode: "questionnaire",
-      });
+        analysisMode: analysisMode || "questionnaire",
+      };
+
+      if (analysisMode === "scan") {
+        onStartScan?.(answers);
+      } else {
+        onComplete?.(answers);
+      }
 
       return;
+    }
+
+    if (current.kind === "choice") {
+      setAnalysisMode("questionnaire");
     }
 
     setCalendarOpen(false);
@@ -670,10 +687,9 @@ export default function SkinQuestionnaire({
   };
 
   const handleDirectScan = () => {
-    onStartScan?.({
-      ...formData,
-      analysisMode: "scan",
-    });
+    setAnalysisMode("scan");
+    setCalendarOpen(false);
+    setStep((value) => value + 1);
   };
 
   const goBack = () => {
@@ -1391,7 +1407,7 @@ export default function SkinQuestionnaire({
               >
 
                 {current.kind === "complete"
-                  ? "مشاهده نتیجه تحلیل"
+                  ? (analysisMode === "scan" ? "رفتن به اتاق اسکن" : "مشاهده نتیجه تحلیل")
                   : "ادامه"}
 
                 <span>←</span>
@@ -1430,3 +1446,4 @@ export default function SkinQuestionnaire({
     </main>
   );
 }
+

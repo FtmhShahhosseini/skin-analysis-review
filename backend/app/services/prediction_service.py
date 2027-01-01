@@ -24,22 +24,29 @@ def calculate_health_score(probs: np.ndarray, class_names: list[str]) -> dict[st
         for name, probability in zip(class_names, probs)
     }
 
+    acne_signal = min(
+        1.0,
+        prob_dict.get("Acne", 0.0) + prob_dict.get("Blackheads", 0.0),
+    )
+
     sub_scores = {
-        "Hydration": round((1 - prob_dict.get("Dry Skin", 0)) * 100, 1),
-        "Texture": round((1 - prob_dict.get("Pores", 0)) * 100, 1),
-        "Even Tone": round((1 - prob_dict.get("Dark Spots", 0)) * 100, 1),
-        "Youthfulness": round((1 - prob_dict.get("Wrinkles", 0)) * 100, 1),
+        "Hydration": round((1 - prob_dict.get("Dry Skin", 0.0)) * 100, 1),
+        "Clarity": round((1 - acne_signal) * 100, 1),
+        "Texture": round((1 - prob_dict.get("Pores", 0.0)) * 100, 1),
+        "Even Tone": round((1 - prob_dict.get("Dark Spots", 0.0)) * 100, 1),
+        "Youthfulness": round((1 - prob_dict.get("Wrinkles", 0.0)) * 100, 1),
     }
 
     weights = {
-        "Hydration": 0.25,
-        "Texture": 0.2,
+        "Hydration": 0.20,
+        "Clarity": 0.25,
+        "Texture": 0.20,
         "Even Tone": 0.15,
-        "Youthfulness": 0.2,
+        "Youthfulness": 0.20,
     }
 
     overall_score = round(
-        sum(sub_scores[key] * weights[key] for key in sub_scores),
+        sum(sub_scores[key] * weights[key] for key in weights),
         1,
     )
 
@@ -54,7 +61,7 @@ def calculate_health_score(probs: np.ndarray, class_names: list[str]) -> dict[st
     dominant = [
         (condition, probability)
         for condition, probability in all_predictions
-        if condition != "Normal"
+        if condition != "Normal" and probability >= 0.20
     ]
 
     return {
@@ -84,7 +91,6 @@ def calculate_health_score(probs: np.ndarray, class_names: list[str]) -> dict[st
             for name, probability in all_predictions
         ],
     }
-
 
 def build_routine(dominant_conditions: list[dict[str, Any]]) -> dict[str, Any]:
     primary = dominant_conditions[0]["name"] if dominant_conditions else "Normal"
